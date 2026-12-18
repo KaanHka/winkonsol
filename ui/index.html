@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winkonsol</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;height:100vh;display:grid;place-items:center;background:#16181c;color:#e8e6e1;
+       font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  main{width:100%;max-width:440px;text-align:center;padding:24px;box-sizing:border-box}
+  h1{font-size:20px;font-weight:600;margin:0 0 10px}
+  p{color:#9a9890;margin:0}
+  .nokta{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e0a64a;margin-right:8px;
+         animation:n 1.2s ease-in-out infinite}
+  @keyframes n{50%{opacity:.25}}
+  form{display:none;margin-top:22px;text-align:left}
+  label{display:block;font-size:13px;color:#9a9890;margin-bottom:6px}
+  input{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:7px;border:1px solid #3a3d44;
+        background:#1f2227;color:#e8e6e1;font:inherit}
+  input:focus{outline:none;border-color:#e0a64a}
+  button{margin-top:12px;width:100%;padding:9px;border:0;border-radius:7px;background:#e0a64a;color:#16181c;
+         font:inherit;font-weight:600;cursor:pointer}
+  .ipucu{font-size:12px;margin-top:8px}
+  .hata{color:#e57373;font-size:13px;margin-top:8px;min-height:1em}
+</style>
+</head>
+<body>
+<main>
+  <h1>Winkonsol</h1>
+  <p><span class="nokta"></span><span id="durum">Başlatılıyor…</span></p>
+  <form id="form" action="kaydet" method="get" autocomplete="off">
+    <label for="sunucu">Webkonsol sunucu adresi</label>
+    <input id="sunucu" name="sunucu" type="url" required placeholder="https://sunucu.ornek/webkonsol" spellcheck="false">
+    <p class="ipucu">Tarayıcıda Webkonsol'u açtığınız adres (alt yol dahil).</p>
+    <p class="hata" id="hata"></p>
+    <button type="submit">Kaydet ve bağlan</button>
+  </form>
+</main>
+<script>
+  window.durumYaz = function (m) { document.getElementById('durum').textContent = m; };
+  window.formuGoster = function (mevcut) {
+    var f = document.getElementById('form'), g = document.getElementById('sunucu');
+    if (f.style.display === 'block') return;
+    f.style.display = 'block';
+    if (mevcut && !g.value) g.value = mevcut;
+    g.focus();
+  };
+  window.formHatasi = function (m) { document.getElementById('hata').textContent = m; };
+</script>
+</body>
+</html>

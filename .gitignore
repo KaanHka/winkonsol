@@ -1,0 +1,5 @@
+/target
+/gen
+/sunucu.txt
+*.zip
+.DS_Store

@@ -1,0 +1,39 @@
+[package]
+name = "winkonsol"
+version = "0.1.0"
+edition = "2021"
+description = "Webkonsol'un Windows yardımcı uygulaması: sohbetleri bu bilgisayardaki Claude Code ile çalıştırır"
+license = "MIT"
+repository = "https://github.com/KaanHka/winkonsol"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+serde_json = "1"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }
+sha2 = "0.10"
+base64 = "0.22"
+dirs = "5"
+gethostname = "0.5"
+
+[target.'cfg(windows)'.dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[features]
+default = ["custom-protocol"]
+# üretim derlemesi: arayüz gömülü (tauri-cli olmadan düz cargo ile)
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
